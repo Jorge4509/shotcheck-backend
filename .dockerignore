@@ -1,0 +1,17 @@
+﻿.gradle
+build
+.idea
+.vscode
+*.iml
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+secrets
+*.log
+out
+bin
+Dockerfile
+.dockerignore
+README.md
