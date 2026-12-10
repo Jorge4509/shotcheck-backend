@@ -10,8 +10,6 @@ build
 !.env.example
 secrets
 *.log
-out
-bin
 Dockerfile
 .dockerignore
 README.md

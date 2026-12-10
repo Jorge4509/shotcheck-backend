@@ -12,7 +12,7 @@ import java.nio.file.Path
 
 @Configuration
 class FirebaseConfig(
-    @Value("\${firebase.credentials-path}") private val credentialsPath: String
+    @Value("\${firebase.credentials-path:}") private val credentialsPath: String
 ) {
     private val log = LoggerFactory.getLogger(FirebaseConfig::class.java)
 
@@ -23,11 +23,15 @@ class FirebaseConfig(
             return
         }
 
+        if (credentialsPath.isBlank()) {
+            log.warn("Firebase credentials path is empty. Firebase Admin initialization skipped.")
+            return
+        }
+
         val path = resolvePath(credentialsPath)
         if (!Files.exists(path)) {
-            throw IllegalStateException(
-                "Firebase credentials file not found at '$credentialsPath'. Set FIREBASE_CREDENTIALS_PATH in .env"
-            )
+            log.warn("Firebase credentials file not found at '{}'. Firebase Admin initialization skipped.", credentialsPath)
+            return
         }
 
         Files.newInputStream(path).use { input ->

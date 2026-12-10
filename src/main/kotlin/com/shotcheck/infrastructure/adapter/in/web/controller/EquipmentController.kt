@@ -95,7 +95,7 @@ class EquipmentController(
     fun uploadImage(
         @AuthenticationPrincipal userId: UUID,
         @PathVariable equipmentId: UUID,
-        @RequestPart("file") file: MultipartFile
+        @RequestParam("file") file: MultipartFile
     ): ResponseEntity<EquipmentResponse> {
         if (file.isEmpty) {
             throw com.shotcheck.domain.exception.ValidationException("Image file is required")
@@ -112,3 +112,4 @@ class EquipmentController(
         return ResponseEntity.ok(updated.toResponse())
     }
 }
+

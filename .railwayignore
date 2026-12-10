@@ -1,0 +1,13 @@
+﻿.gradle
+build
+.idea
+.vscode
+*.iml
+.git
+.env
+.env.*
+!.env.example
+secrets
+*.log
+README.md
+_tmp_patch.ps1
